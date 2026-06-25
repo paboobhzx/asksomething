@@ -1,0 +1,107 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfstate.lock.info
+tfplan
+*.tfplan
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+crash.log
+crash.*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node.js / Frontend
+node_modules/
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.log
+.yarn/install-state.gz
+.pnp.*
+dist/
+.vite/
+.next/
+.parcel-cache/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Lambda build artifacts
+*.zip
+lambda-package/
+.aws-sam/
+
+# IDEs / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets
+*.pem
+*.key
+.env
+.env.local
+.env.*.local
+!.env.example
+secrets.json
+credentials
+
+# Logs
+*.log
+logs/
+
+# Misc
+.cache/
+tmp/
+temp/
+
+# External repos
+kuiper-ai-chat-doc-processing/
+
+# Generated dumps
+*_dump_*.txt

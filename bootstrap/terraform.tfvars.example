@@ -1,0 +1,10 @@
+github_org                = "paboobhzx"
+github_repo               = "asksomething"
+budget_notification_email = "your-aws-root-email@example.com"
+
+# Optional overrides (defaults shown for reference):
+# project_name             = "asksomething"
+# aws_region               = "us-east-1"
+# monthly_budget_limit_usd = 10
+# owner                    = "pablo.costa"
+

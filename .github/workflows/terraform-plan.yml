@@ -1,0 +1,73 @@
+name: terraform-plan
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "infra/**"
+      - ".github/workflows/terraform-plan.yml"
+      - ".github/actions/setup-aws-oidc/action.yml"
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, prod]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-aws-oidc
+        with:
+          role-arn: ${{ vars.AWS_ROLE_ARN }}
+
+      - name: Terraform init
+        working-directory: infra/environments/${{ matrix.environment }}
+        run: |
+          terraform init \
+            -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" \
+            -backend-config="key=envs/${{ matrix.environment }}/terraform.tfstate" \
+            -backend-config="region=us-east-1" \
+            -backend-config="dynamodb_table=${{ vars.TF_LOCK_TABLE }}" \
+            -backend-config="encrypt=true"
+
+      - name: Terraform fmt
+        working-directory: infra/environments/${{ matrix.environment }}
+        run: terraform fmt -check -recursive
+
+      - name: Terraform validate
+        working-directory: infra/environments/${{ matrix.environment }}
+        run: terraform validate
+
+      - name: Terraform plan
+        id: plan
+        working-directory: infra/environments/${{ matrix.environment }}
+        env:
+          TF_VAR_github_org: ${{ github.repository_owner }}
+          TF_VAR_alert_email: pablobhz@gmail.com
+        run: |
+          terraform plan -no-color | tee plan.txt
+
+      - name: Comment plan on PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const path = "infra/environments/${{ matrix.environment }}/plan.txt";
+            const raw = fs.readFileSync(path, "utf8");
+            const trimmed = raw.length > 60000 ? `${raw.slice(0, 60000)}\n...truncated...` : raw;
+            const body = `#### Terraform plan - \`${{ matrix.environment }}\`\n\`\`\`\n${trimmed}\n\`\`\``;
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body,
+            });
