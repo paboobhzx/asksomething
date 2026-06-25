@@ -9,7 +9,7 @@ function ensureApiBaseUrl() {
 export async function askQuestion(payload) {
   ensureApiBaseUrl();
 
-  const response = await fetch(`${API_BASE_URL}/v1/ask`, {
+  const response = await fetch(`${API_BASE_URL}/v2/ask`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)

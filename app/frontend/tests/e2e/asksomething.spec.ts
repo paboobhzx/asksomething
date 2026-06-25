@@ -7,7 +7,7 @@ declare global {
 }
 
 async function mockApi(page, options = {}) {
-  const askRoute = options.askRoute ?? "**/v1/ask";
+  const askRoute = options.askRoute ?? "**/v2/ask";
   const askStatus = options.askStatus ?? 200;
   const askBody =
     options.askBody ?? {
